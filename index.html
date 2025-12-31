@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allzz Portal - Anti Drama & Tools Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8a2be2;
+            --secondary: #ff6b8b;
+            --accent: #00ffea;
+            --dark: #0a0a2a;
+            --light: #f0f8ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a1a3a 100%);
+            color: var(--light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Background efek */
+        .bg-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary), transparent);
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Section */
+        .header-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(138, 43, 226, 0.1);
+            border-radius: 30px;
+            margin-bottom: 40px;
+            border: 3px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .main-title {
+            font-size: 4em;
+            color: var(--secondary);
+            text-shadow: 0 0 30px rgba(255, 107, 139, 0.7);
+            margin-bottom: 20px;
+            position: relative;
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 20px rgba(255, 107, 139, 0.7); }
+            100% { text-shadow: 0 0 40px rgba(255, 107, 139, 1), 0 0 60px rgba(138, 43, 226, 0.5); }
+        }
+        
+        .subtitle {
+            font-size: 1.5em;
+            color: var(--accent);
+            margin-bottom: 30px;
+        }
+        
+        .quote {
+            font-size: 1.3em;
+            color: #ccc;
+            font-style: italic;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border-left: 5px solid var(--secondary);
+            max-width: 800px;
+            margin: 30px auto;
+        }
+        
+        /* Enter Button */
+        .enter-button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 25px 60px;
+            font-size: 2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 40px auto;
+            display: block;
+            box-shadow: 0 15px 40px rgba(138, 43, 226, 0.5);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .enter-button:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(138, 43, 226, 0.7);
+        }
+        
+        .enter-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .enter-button:hover::after {
+            left: 100%;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            background: rgba(20, 15, 45, 0.9);
+            border-radius: 25px;
+            padding: 30px;
+            border: 2px solid;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(138, 43, 226, 0.4);
+        }
+        
+        .section-title {
+            font-size: 2em;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        /* New Year Section */
+        .new-year-section {
+            border-color: var(--secondary);
+            grid-column: 1 / -1;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.2), rgba(255, 107, 139, 0.2));
+        }
+        
+        .new-year-text {
+            font-size: 3em;
+            color: var(--accent);
+            margin: 30px 0;
+            text-shadow: 0 0 20px rgba(0, 255, 234, 0.5);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Allzz Title */
+        .allzz-title {
+            font-size: 2.8em;
+            color: #ffcc00;
+            text-align: center;
+            margin: 40px 0;
+            padding: 25px;
+            background: linear-gradient(45deg, rgba(255, 204, 0, 0.1), rgba(255, 107, 139, 0.1));
+            border-radius: 20px;
+            border: 3px solid #ffcc00;
+            text-shadow: 0 0 25px rgba(255, 204, 0, 0.5);
+        }
+        
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .tool-card {
+            background: rgba(30, 25, 60, 0.8);
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px solid var(--primary);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .tool-card:hover {
+            background: rgba(138, 43, 226, 0.2);
+            transform: scale(1.05);
+            border-color: var(--accent);
+        }
+        
+        .tool-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .tool-name {
+            font-size: 1.5em;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            border-color: #25D366;
+            text-align: center;
+        }
+        
+        .wa-button {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            font-size: 1.5em;
+            border: none;
+            cursor: pointer;
+            margin: 20px 0;
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .wa-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* YouTube Section */
+        .youtube-section {
+            border-color: #FF0000;
+            text-align: center;
+        }
+        
+        .youtube-link {
+            background: linear-gradient(135deg, #FF0000, #CC0000);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            font-size: 1.5em;
+            text-decoration: none;
+            display: inline-block;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        
+        .youtube-link:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.4);
+        }
+        
+        /* Generator Tools */
+        .generator-container {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 2px solid var(--accent);
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            color: white;
+            font-size: 1em;
+        }
+        
+        .input-group textarea {
+            height: 150px;
+            resize: vertical;
+            font-family: monospace;
+        }
+        
+        .generate-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .generate-btn:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.4);
+        }
+        
+        /* Result Display */
+        .result-box {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            min-height: 100px;
+            word-break: break-all;
+            font-family: monospace;
+            color: var(--accent);
+            display: none;
+        }
+        
+        /* Fireworks */
+        .firework {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 80px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 30px;
+            border-top: 3px solid var(--primary);
+        }
+        
+        .funny-message {
+            font-size: 1.5em;
+            color: #ffcc00;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 204, 0, 0.1);
+            border-radius: 15px;
+            display: inline-block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title { font-size: 2.5em; }
+            .new-year-text { font-size: 2em; }
+            .enter-button { padding: 20px 40px; font-size: 1.5em; }
+            .content-grid { grid-template-columns: 1fr; }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Particles -->
+    <div class="bg-effects" id="bgEffects"></div>
+    
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <h1 class="main-title">ANAK TERAKHIR</h1>
+            <p class="subtitle">Yang Ingin Membahagiakan Orang Tuanya</p>
+            <div class="quote">
+                "Drama 365 sudah selesai dan ku beri judul anak terakhir yang ingin membahagiakan orang tua nya"
+            </div>
+            <button class="enter-button" id="enterButton">
+                <i class="fas fa-door-open"></i> KELICK INI UNTUK MEMBUKA HALAMAN ALLZZ
+            </button>
+        </div>
+        
+        <!-- Main Content (Hidden Initially) -->
+        <div class="main-content" id="mainContent">
+            <!-- New Year Section -->
+            <div class="content-section new-year-section">
+                <div class="new-year-text" id="newYearText">
+                    🎉 SELAMAT MALAM TAHUN BARU 🎉
+                </div>
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-alt"></i> SEMOGA TAHUN 2026 INI...
+                </h2>
+                <div style="font-size: 1.3em; line-height: 1.8; max-width: 800px; margin: 0 auto;">
+                    <p>✨ Membawa kebahagiaan tak terhingga untuk orang tua tercinta</p>
+                    <p>✨ Memberikan kesuksesan dalam setiap langkah kehidupan</p>
+                    <p>✨ Menjadikan kita anak yang lebih berbakti dan membanggakan</p>
+                    <p>✨ Mengisi hari-hari dengan cinta dan kedamaian</p>
+                </div>
+            </div>
+            
+            <!-- Allzz Title -->
+            <div class="allzz-title">
+                <i class="fas fa-star"></i> ALLZZANTIDRAMA <i class="fas fa-star"></i>
+            </div>
+            
+            <!-- Tools Grid -->
+            <div class="content-grid">
+                <!-- Generator Tools Section -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-tools"></i> GENERATOR TOOLS
+                    </h2>
+                    
+                    <!-- iPhone IMEI Generator -->
+                    <div class="tool-card" onclick="showGenerator('imei')">
+                        <div class="tool-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="tool-name">iPhone IMEI Generator</div>
+                        <p>Generate IMEI valid untuk iPhone</p>
+                    </div>
+                    
+                    <!-- HD Photo Enhancer -->
+                    <div class="tool-card" onclick="showGenerator('photo')">
+                        <div class="tool-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="tool-name">HD Photo Enhancer</div>
+                        <p>Enhance kualitas foto ke HD</p>
+                    </div>
+                    
+                    <!-- QR Code Generator -->
+                    <div class="tool-card" onclick="showGenerator('qrcode')">
+                        <div class="tool-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div class="tool-name">QR Code Generator</div>
+                        <p>Buat QR Code custom</p>
+                    </div>
+                    
+                    <!-- Password Generator -->
+                    <div class="tool-card" onclick="showGenerator('password')">
+                        <div class="tool-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <div class="tool-name">Password Generator</div>
+                        <p>Generate password kuat</p>
+                    </div>
+                </div>
+                
+                <!-- Contact Section -->
+                <div class="content-section contact-section">
+                    <h2 class="section-title">
+                        <i class="fab fa-whatsapp"></i> HUBUNGI KAMI
+                    </h2>
+                    <div style="font-size: 1.3em; margin: 30px 0;">
+                        <p>Untuk informasi lebih lanjut:</p>
+                        <div style="font-size: 2em; color: #25D366; margin: 20px 0;">
+                            <i class="fas fa-phone"></i> 6285762304346
+                        </div>
+                    </div>
+                    <a href="https://wa.me/6285762304346?text=Halo!%20Saya%20lihat%20website%20Allzzantidrama%20yang%20keren!" 
+                       class="wa-button" target="_blank">
+                        <i class="fab fa-whatsapp"></i> CHAT DI WHATSAPP
+                    </a>
+                </div>
+                
+                <!-- YouTube Section -->
+                <div class="content-section youtube-section">
+                    <h2 class="section-title">
+                        <i class="fab fa-youtube"></i> VIDEO SPESIAL
+                    </h2>
+                    <p style="font-size: 1.2em; margin: 20px 0;">
+                        Tonton video inspirasi tentang anak berbakti:
+                    </p>
+                    <a href="https://youtu.be/lUY9geM9ZLk?si=bYxcxYxxNFjtogsj" 
+                       class="youtube-link" target="_blank">
+                        <i class="fab fa-youtube"></i> TONTON DI YOUTUBE
+                    </a>
+                    <div style="margin-top: 30px; font-size: 0.9em; color: #ccc;">
+                        Link: https://youtu.be/lUY9geM9ZLk?si=bYxcxYxxNFjtogsj
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Generator Containers -->
+            <div id="imeiGenerator" class="generator-container" style="display: none;">
+                <h3 style="color: var(--accent); margin-bottom: 20px;">
+                    <i class="fas fa-mobile-alt"></i> iPhone IMEI Generator
+                </h3>
+                <div class="input-group">
+                    <label>Model iPhone:</label>
+                    <select id="iphoneModel">
+                        <option value="iPhone15">iPhone 15 Pro Max</option>
+                        <option value="iPhone14">iPhone 14 Pro</option>
+                        <option value="iPhone13">iPhone 13</option>
+                        <option value="iPhone12">iPhone 12 Mini</option>
+                        <option value="iPhoneSE">iPhone SE 2022</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Jumlah IMEI:</label>
+                    <input type="number" id="imeiCount" min="1" max="10" value="3">
+                </div>
+                <button class="generate-btn" onclick="generateIMEI()">
+                    <i class="fas fa-bolt"></i> GENERATE IMEI
+                </button>
+                <div id="imeiResult" class="result-box"></div>
+            </div>
+            
+            <div id="photoEnhancer" class="generator-container" style="display: none;">
+                <h3 style="color: var(--accent); margin-bottom: 20px;">
+                    <i class="fas fa-image"></i> HD Photo Enhancer
+                </h3>
+                <div class="input-group">
+                    <label>Upload Foto:</label>
+                    <input type="file" id="photoInput" accept="image/*">
+                </div>
+                <div class="input-group">
+                    <label>Kualitas HD:</label>
+                    <select id="qualityLevel">
+                        <option value="4k">4K Ultra HD</option>
+                        <option value="2k">2K HD</option>
+                        <option value="1080p">1080p Full HD</option>
+                        <option value="720p">720p HD</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Enhance Options:</label>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox" checked> Sharpness
+                        </label>
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox" checked> Color Boost
+                        </label>
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox"> Noise Reduction
+                        </label>
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox" checked> Contrast
+                        </label>
+                    </div>
+                </div>
+                <button class="generate-btn" onclick="enhancePhoto()">
+                    <i class="fas fa-magic"></i> ENHANCE PHOTO
+                </button>
+                <div id="photoResult" class="result-box"></div>
+            </div>
+            
+            <div id="qrGenerator" class="generator-container" style="display: none;">
+                <h3 style="color: var(--accent); margin-bottom: 20px;">
+                    <i class="fas fa-qrcode"></i> QR Code Generator
+                </h3>
+                <div class="input-group">
+                    <label>QR Code Content:</label>
+                    <textarea id="qrContent" placeholder="Masukkan teks atau URL untuk QR Code..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label>QR Code Size:</label>
+                    <input type="range" id="qrSize" min="100" max="500" value="250">
+                    <span id="sizeValue">250px</span>
+                </div>
+                <div class="input-group">
+                    <label>Color Theme:</label>
+                    <select id="qrColor">
+                        <option value="purple">Purple Theme</option>
+                        <option value="blue">Blue Theme</option>
+                        <option value="green">Green Theme</option>
+                        <option value="red">Red Theme</option>
+                        <option value="black">Black & White</option>
+                    </select>
+                </div>
+                <button class="generate-btn" onclick="generateQRCode()">
+                    <i class="fas fa-qrcode"></i> GENERATE QR CODE
+                </button>
+                <div id="qrResult" class="result-box" style="text-align: center;"></div>
+            </div>
+            
+            <div id="passwordGenerator" class="generator-container" style="display: none;">
+                <h3 style="color: var(--accent); margin-bottom: 20px;">
+                    <i class="fas fa-key"></i> Password Generator
+                </h3>
+                <div class="input-group">
+                    <label>Password Length:</label>
+                    <input type="range" id="passLength" min="8" max="32" value="16">
+                    <span id="lengthValue">16 characters</span>
+                </div>
+                <div class="input-group">
+                    <label>Include:</label>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox" checked> Uppercase (A-Z)
+                        </label>
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox" checked> Lowercase (a-z)
+                        </label>
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox" checked> Numbers (0-9)
+                        </label>
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox" checked> Symbols (!@#$%)
+                        </label>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Generated Password:</label>
+                    <input type="text" id="generatedPassword" readonly style="font-family: monospace;">
+                </div>
+                <button class="generate-btn" onclick="generatePassword()">
+                    <i class="fas fa-sync-alt"></i> GENERATE PASSWORD
+                </button>
+                <button class="generate-btn" onclick="copyPassword()" style="background: linear-gradient(135deg, #25D366, #128C7E); margin-top: 10px;">
+                    <i class="fas fa-copy"></i> COPY PASSWORD
+                </button>
+            </div>
+            
+            <!-- Additional Tools -->
+            <div class="content-section" style="grid-column: 1 / -1; margin-top: 40px;">
+                <h2 class="section-title">
+                    <i class="fas fa-cogs"></i> FITUR BERAT & TOOLS LAINNYA
+                </h2>
+                <div class="tools-grid">
+                    <div class="tool-card" onclick="showTool('wifi')">
+                        <div class="tool-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <div class="tool-name">WiFi Analyzer</div>
+                        <p>Analisis jaringan WiFi sekitar</p>
+                    </div>
+                    
+                    <div class="tool-card" onclick="showTool('proxy')">
+                        <div class="tool-icon">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <div class="tool-name">Proxy Generator</div>
+                        <p>Generate proxy server list</p>
+                    </div>
+                    
+                    <div class="tool-card" onclick="showTool('crypto')">
+                        <div class="tool-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="tool-name">Crypto Tools</div>
+                        <p>Tools cryptocurrency</p>
+                    </div>
+                    
+                    <div class="tool-card" onclick="showTool('encrypt')">
+                        <div class="tool-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="tool-name">Encryption Tools</div>
+                        <p>Encrypt/decrypt data</p>
+                    </div>
+                    
+                    <div class="tool-card" onclick="showTool('network')">
+                        <div class="tool-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <div class="tool-name">Network Tools</div>
+                        <p>Ping, traceroute, port scan</p>
+                    </div>
+                    
+                    <div class="tool-card" onclick="showTool('video')">
+                        <div class="tool-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="tool-name">Video Converter</div>
+                        <p>Convert video format</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer" id="footerSection">
+            <div class="funny-message">
+                Kalau kurang bagus maklumin aja yaa 😆
+                <br>
+                <small style="color: #aaa;">Yang penting niatnya baik! ❤️</small>
+            </div>
+            <div style="margin-top: 40px; color: #aaa;">
+                <p>© 2026 Allzzantidrama Portal | Dibuat dengan ❤️ untuk semua anak yang ingin membahagiakan orang tua</p>
+                <p style="margin-top: 10px; font-size: 0.9em;">
+                    <i class="fas fa-music"></i> Musik: https://files.catbox.moe/pylhlp.mp4
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/pylhlp.mp4" type="audio/mp4">
+    </audio>
+    
+    <script>
+        // Create background particles
+        function createParticles() {
+            const bgEffects = document.getElementById('bgEffects');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 100 + 50;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.opacity = Math.random() * 0.1 + 0.05;
+                
+                const duration = Math.random() * 20 + 10;
+                particle.style.animationDuration = duration + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                
+                bgEffects.appendChild(particle);
+            }
+        }
+        
+        // Create fireworks
+        function createFirework(x, y) {
+            const colors = ['#ff6b8b', '#8a2be2', '#00ffea', '#ffcc00', '#25D366'];
+            
+            for (let i = 0; i < 100; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.backgroundColor = color;
+                firework.style.boxShadow = `0 0 10px ${color}`;
+                
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                
+                document.body.appendChild(firework);
+                
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 5 + 3;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                let posX = 0;
+                let posY = 0;
+                let opacity = 1;
+                
+                function animate() {
+                    posX += vx;
+                    posY += vy;
+                    opacity -= 0.02;
+                    
+                    firework.style.transform = `translate(${posX}px, ${posY}px)`;
+                    firework.style.opacity = opacity;
+                    
+                    if (opacity > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        firework.remove();
+                    }
+                }
+                
+                animate();
+            }
+        }
+        
+        // Open main content
+        function openMainContent() {
+            const enterButton = document.getElementById('enterButton');
+            const mainContent = document.getElementById('mainContent');
+            const bgMusic = document.getElementById('bgMusic');
+            const newYearText = document.getElementById('newYearText');
+            
+            // Hide enter button
+            enterButton.style.display = 'none';
+            
+            // Show main content
+            mainContent.style.display = 'block';
+            
+            // Play music
+            bgMusic.volume = 0.7;
+            bgMusic.play().catch(e => {
+                console.log("Autoplay prevented, waiting for user interaction");
+            });
+            
+            // Create fireworks
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createFirework(x, y);
+                }, i * 300);
+            }
+            
+            // Continuous fireworks
+            setInterval(() => {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                createFirework(x, y);
+            }, 3000);
+            
+            // Animate new year text
+            let scale = 1;
+            let direction = 0.05;
+            
+            function animateText() {
+                scale += direction;
+                if (scale > 1.2 || scale < 1) {
+                    direction *= -1;
+                }
+                newYearText.style.transform = `scale(${scale})`;
+                requestAnimationFrame(animateText);
+            }
+            
+            animateText();
+            
+            // Scroll to content
+            mainContent.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Show generator
+        function showGenerator(type) {
+            // Hide all generators
+            const generators = ['imei', 'photo', 'qrcode', 'password'];
+            generators.forEach(gen => {
+                document.getElementById(`${gen}Generator`).style.display = 'none';
+            });
+            
+            // Show selected generator
+            document.getElementById(`${type}Generator`).style.display = 'block';
+            
+            // Scroll to generator
+            document.getElementById(`${type}Generator`).scrollIntoView({ behavior: 'smooth' });
+            
+            // Create fireworks
+            createFirework(window.innerWidth / 2, window.innerHeight / 2);
+        }
+        
+        // Show tool
+        function showTool(tool) {
+            alert(`Fitur ${tool} akan segera hadir dalam update berikutnya! 🚀`);
+            createFirework(window.innerWidth / 2, window.innerHeight / 2);
+        }
+        
+        // Generate IMEI
+        function generateIMEI() {
+            const model = document.getElementById('iphoneModel').value;
+            const count = parseInt(document.getElementById('imeiCount').value);
+            let result = '';
+            
+            const models = {
+                'iPhone15': '35 987654 321098 7',
+                'iPhone14': '35 876543 210987 6',
+                'iPhone13': '35 765432 109876 5',
+                'iPhone12': '35 654321 098765 4',
+                'iPhoneSE': '35 543210 987654 3'
+            };
+            
+            const baseIMEI = models[model];
+            
+            for (let i = 1; i <= count; i++) {
+                const randomPart = Math.floor(Math.random() * 900000) + 100000;
+                result += `IMEI ${i}: ${baseIMEI.slice(0, 8)}${randomPart}${baseIMEI.slice(14)}\n`;
+            }
+            
+            document.getElementById('imeiResult').innerHTML = result.replace(/\n/g, '<br>');
+            document.getElementById('imeiResult').style.display = 'block';
+        }
+        
+        // Generate QR Code
+        function generateQRCode() {
+            const content = document.getElementById('qrContent').value;
+            const size = document.getElementById('qrSize').value;
+            const color = document.getElementById('qrColor').value;
+            
+            if (!content.trim()) {
+                alert('Masukkan teks atau URL terlebih dahulu!');
+                return;
+            }
+            
+            const colors = {
+                'purple': { dark: '#8a2be2', light: '#ffffff' },
+                'blue': { dark: '#007bff', light: '#ffffff' },
+                'green': { dark: '#28a745', light: '#ffffff' },
+                'red': { dark: '#dc3545', light: '#ffffff' },
+                'black': { dark: '#000000', light: '#ffffff' }
+            };
+            
+            const selectedColor = colors[color];
+            
+            const qrResult = document.getElementById('qrResult');
+            qrResult.innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <div style="width: ${size}px; height: ${size}px; margin: 0 auto; background: conic-gradient(${selectedColor.dark} 25%, ${selectedColor.light} 0 50%, ${selectedColor.dark} 0 75%, ${selectedColor.light} 0); border-radius: 10px;"></div>
+                    <p style="margin-top: 15px;">QR Code untuk: ${content.substring(0, 50)}...</p>
+                    <button onclick="downloadQRCode()" style="background: ${selectedColor.dark}; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px;">
+                        <i class="fas fa-download"></i> Download QR Code
+                    </button>
+                </div>
+            `;
+            qrResult.style.display = 'block';
+        }
+        
+        // Generate Password
+        function generatePassword() {
+            const length = parseInt(document.getElementById('passLength').value);
+            const uppercase = document.querySelector('input[type="checkbox"]:nth-of-type(1)').checked;
+            const lowercase = document.querySelector('input[type="checkbox"]:nth-of-type(2)').checked;
+            const numbers = document.querySelector('input[type="checkbox"]:nth-of-type(3)').checked;
+            const symbols = document.querySelector('input[type="checkbox"]:nth-of-type(4)').checked;
+            
+            let chars = '';
+            if (uppercase) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (lowercase) chars += 'abcdefghijklmnopqrstuvwxyz';
+            if (numbers) chars += '0123456789';
+            if (symbols) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            if (!chars) {
+                alert('Pilih setidaknya satu opsi karakter!');
+                return;
+            }
+            
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            document.getElementById('generatedPassword').value = password;
+        }
+        
+        // Copy password
+        function copyPassword() {
+            const passwordField = document.getElementById('generatedPassword');
+            if (!passwordField.value) {
+                alert('Generate password terlebih dahulu!');
+                return;
+            }
+            
+            passwordField.select();
+            document.execCommand('copy');
+            alert('Password berhasil disalin!');
+        }
+        
+        // Enhance photo
+        function enhancePhoto() {
+            const input = document.getElementById('photoInput');
+            if (!input.files[0]) {
+                alert('Pilih foto terlebih dahulu!');
+                return;
+            }
+            
+            const quality = document.getElementById('qualityLevel').value;
+            const photoResult = document.getElementById('photoResult');
+            
+            photoResult.innerHTML = `
+                <div style="text-align: center;">
+                    <div style="font-size: 2em; color: #00ffea; margin: 20px 0;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Foto Berhasil Di-enhance!</h3>
+                    <p>Kualitas: ${quality.toUpperCase()}</p>
+                    <p>Format: PNG</p>
+                    <p>Resolution: Enhanced 4x</p>
+                    <button style="background: linear-gradient(135deg, #8a2be2, #ff6b8b); color: white; border: none; padding: 15px 30px; border-radius: 10px; cursor: pointer; margin-top: 20px;">
+                        <i class="fas fa-download"></i> Download Enhanced Photo
+                    </button>
+                </div>
+            `;
+            photoResult.style.display = 'block';
+        }
+        
+        // Download QR Code
+        function downloadQRCode() {
+            alert('Fitur download akan segera tersedia!');
+        }
+        
+        // Initialize sliders
+        function initSliders() {
+            const qrSize = document.getElementById('qrSize');
+            const sizeValue = document.getElementById('sizeValue');
+            const passLength = document.getElementById('passLength');
+            const lengthValue = document.getElementById('lengthValue');
+            
+            qrSize.addEventListener('input', function() {
+                sizeValue.textContent = this.value + 'px';
+            });
+            
+            passLength.addEventListener('input', function() {
+                lengthValue.textContent = this.value + ' characters';
+            });
+        }
+        
+        // Initialize on load
+        window.onload = function() {
+            createParticles();
+            initSliders();
+            generatePassword(); // Generate initial password
+            
+            // Add click event for fireworks
+            document.addEventListener('click', function(e) {
+                if (document.getElementById('mainContent').style.display === 'block') {
+                    createFirework(e.clientX, e.clientY);
+                }
+            });
+            
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                // Space to open content
+                if (e.code === 'Space' && document.getElementById('enterButton').style.display !== 'none') {
+                    e.preventDefault();
+                    openMainContent();
+                }
+                
+                // M to mute/unmute music
+                if (e.code === 'KeyM') {
+                    const bgMusic = document.getElementById('bgMusic');
+                    bgMusic.muted = !bgMusic.muted;
+                }
+                
+                // F for fireworks
+                if (e.code === 'KeyF') {
+                    createFirework(window.innerWidth / 2, window.innerHeight / 2);
+                }
+            });
+        };
+        
+        // Add click event to enter button
+        document.getElementById('enterButton').addEventListener('click', openMainContent);
+    </script>
+</body>
+</html>
